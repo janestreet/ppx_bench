@@ -1,5 +1,4 @@
-ppx_bench
-=========
+# ppx_bench
 
 Syntax extension for writing in-line benchmarks in OCaml code.
 

@@ -124,12 +124,19 @@ let thunk_bench kind e =
   | Bench_fun ->
     [%expr
       let bench_fun = [%e e] in
-      (* Make sure that even if the bench funciton isn't defined as taking its argument at
+      (* Make sure that even if the bench function isn't defined as taking its argument at
          local, if the argument type mode crosses (eg if it's the default of `unit`) it
          still works in this context. Nobody knows why [:>] works here, but it's nice that
          it does! *)
-      (bench_fun :> Bench_config.arg @ local -> _)]
-  | Bench -> [%expr fun () -> [%e e]]
+      let bench_fun = (bench_fun :> Bench_config.arg @ local -> _) in
+      fun arg ->
+        let _ : _ = Stdlib.Sys.opaque_identity (bench_fun arg) in
+        ()]
+  | Bench ->
+    [%expr
+      fun () ->
+        let _ : _ = Stdlib.Sys.opaque_identity [%e e] in
+        ()]
 ;;
 
 let enabled () =
@@ -358,6 +365,7 @@ module E = struct
                in
                pack2 with_index_or_parameterized)
             ~expr:__
+            ~constraint_:drop
           ^:: nil)
        ^:: nil)
   ;;
@@ -425,6 +433,7 @@ module E = struct
              (value_binding
                 ~pat:(Attribute.pattern name_suffix (pstring __))
                 ~expr:(pexp_pack __)
+                ~constraint_:drop
               ^:: nil)
            ^:: nil))
       (expand_bench_module ~is_let_bench_module:true)

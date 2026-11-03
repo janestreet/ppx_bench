@@ -27,7 +27,10 @@ let () =
       (let f ctx__001_ = exclave_
          { Ppx_bench_lib.Benchmark_accumulator.Entry.uncurried =
              (let bench_fun () = M.f () in
-              (bench_fun :> local_ Bench_config.arg -> _))
+              let bench_fun = (bench_fun :> Bench_config.arg @ local -> _) in
+              fun arg ->
+                let _ : _ = Stdlib.Sys.opaque_identity (bench_fun arg) in
+                ())
          }
        in
        if false
@@ -52,14 +55,17 @@ let () =
       ~code:"M.f"
       ~type_conv_path:"coersion.ml"
       ~filename:"coersion.ml"
-      ~line:45
+      ~line:48
       ~startpos:18
       ~endpos:41
       ~config:(module Bench_config)
       (let f ctx__003_ = exclave_
          { Ppx_bench_lib.Benchmark_accumulator.Entry.uncurried =
              (let bench_fun = M.f in
-              (bench_fun :> local_ Bench_config.arg -> _))
+              let bench_fun = (bench_fun :> Bench_config.arg @ local -> _) in
+              fun arg ->
+                let _ : _ = Stdlib.Sys.opaque_identity (bench_fun arg) in
+                ())
          }
        in
        if false
@@ -92,7 +98,7 @@ let () =
          let _other_setup_stuff = \"bar\" in fun () -> M.f ()"
       ~type_conv_path:"coersion.ml"
       ~filename:"coersion.ml"
-      ~line:79
+      ~line:85
       ~startpos:2
       ~endpos:117
       ~config:(module Bench_config)
@@ -103,7 +109,10 @@ let () =
                 let _other_setup_stuff = "bar" in
                 fun () -> M.f ()
               in
-              (bench_fun :> local_ Bench_config.arg -> _))
+              let bench_fun = (bench_fun :> Bench_config.arg @ local -> _) in
+              fun arg ->
+                let _ : _ = Stdlib.Sys.opaque_identity (bench_fun arg) in
+                ())
          }
        in
        if false
@@ -134,7 +143,7 @@ let () =
       ~code:"let _some_setup_stuff = \"foo\" in let _other_setup_stuff = \"bar\" in M.f"
       ~type_conv_path:"coersion.ml"
       ~filename:"coersion.ml"
-      ~line:123
+      ~line:132
       ~startpos:2
       ~endpos:104
       ~config:(module Bench_config)
@@ -145,7 +154,10 @@ let () =
                 let _other_setup_stuff = "bar" in
                 M.f
               in
-              (bench_fun :> local_ Bench_config.arg -> _))
+              let bench_fun = (bench_fun :> Bench_config.arg @ local -> _) in
+              fun arg ->
+                let _ : _ = Stdlib.Sys.opaque_identity (bench_fun arg) in
+                ())
          }
        in
        if false
@@ -197,7 +209,7 @@ let () =
         \      else M.f"
       ~type_conv_path:"coersion.ml"
       ~filename:"coersion.ml"
-      ~line:165
+      ~line:177
       ~startpos:2
       ~endpos:357
       ~config:(module Bench_config)
@@ -218,7 +230,10 @@ let () =
                   | _ -> fun () -> M.f ())
                 else M.f
               in
-              (bench_fun :> local_ Bench_config.arg -> _))
+              let bench_fun = (bench_fun :> Bench_config.arg @ local -> _) in
+              fun arg ->
+                let _ : _ = Stdlib.Sys.opaque_identity (bench_fun arg) in
+                ())
          }
        in
        if false
@@ -245,14 +260,17 @@ let () =
       ~code:"if true then M.f else assert false"
       ~type_conv_path:"coersion.ml"
       ~filename:"coersion.ml"
-      ~line:238
+      ~line:253
       ~startpos:18
       ~endpos:74
       ~config:(module Bench_config)
       (let f ctx__011_ = exclave_
          { Ppx_bench_lib.Benchmark_accumulator.Entry.uncurried =
              (let bench_fun = if true then M.f else assert false in
-              (bench_fun :> local_ Bench_config.arg -> _))
+              let bench_fun = (bench_fun :> Bench_config.arg @ local -> _) in
+              fun arg ->
+                let _ : _ = Stdlib.Sys.opaque_identity (bench_fun arg) in
+                ())
          }
        in
        if false
@@ -279,14 +297,17 @@ let () =
       ~code:"Fn.const ()"
       ~type_conv_path:"coersion.ml"
       ~filename:"coersion.ml"
-      ~line:272
+      ~line:290
       ~startpos:18
       ~endpos:53
       ~config:(module Bench_config)
       (let f ctx__013_ = exclave_
          { Ppx_bench_lib.Benchmark_accumulator.Entry.uncurried =
              (let bench_fun = Fn.const () in
-              (bench_fun :> local_ Bench_config.arg -> _))
+              let bench_fun = (bench_fun :> Bench_config.arg @ local -> _) in
+              fun arg ->
+                let _ : _ = Stdlib.Sys.opaque_identity (bench_fun arg) in
+                ())
          }
        in
        if false

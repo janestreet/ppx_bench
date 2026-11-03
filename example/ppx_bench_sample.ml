@@ -125,3 +125,6 @@ module _ = Make (struct
 module _ = Make (struct
     let j = 1_000
   end)
+
+(* Works with with non-value layouts too. *)
+let%bench "unboxed" = #(1, 2)
